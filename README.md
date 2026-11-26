@@ -16,8 +16,12 @@ logic supply) from two different directions, which is why they are compared side
 
 ## Live site
 
-**GitHub Pages URL:** `https://github.com/u3640598-cyber/mech6045_webpage_project`
+**Open the site:** https://u3640598-cyber.github.io/mech6045_webpage_project/
 
+**Repository:** https://github.com/u3640598-cyber/mech6045_webpage_project
+
+> If the link above returns 404, GitHub Pages has not been switched on yet — see
+> [Enable GitHub Pages](#enable-github-pages) below.
 
 ## What is inside
 
@@ -54,32 +58,25 @@ logic supply) from two different directions, which is why they are compared side
 No build step, no dependencies:
 
 ```bash
-git clone https://github.com/<your-username>/fefet-0.6v.git
-cd fefet-0.6v
+git clone https://github.com/u3640598-cyber/mech6045_webpage_project.git
+cd mech6045_webpage_project
 # open index.html in any browser, or:
 python -m http.server 8000
 ```
 
-## Deploying to GitHub Pages
+## Enable GitHub Pages
 
-1. Create a new **public** repository named `fefet-0.6v`.
-2. Push this folder:
+The repository is already published; only the Pages switch is missing.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Ferroelectric memory visualisation"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/fefet-0.6v.git
-   git push -u origin main
-   ```
+1. Open **Settings → Pages** in the repository.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Set **Branch** to `main` and the folder to `/ (root)`, then **Save**.
+4. Wait about a minute; the site appears at
+   https://u3640598-cyber.github.io/mech6045_webpage_project/
 
-3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch →
-   Branch: `main` / `(root)` → Save**.
-4. Wait ~1 minute; the site appears at `https://<your-username>.github.io/fefet-0.6v/`.
-
-Because the site is plain static files at the repository root, no workflow or build configuration
-is required. `.nojekyll` is included so that GitHub Pages serves the files verbatim.
+Because the site is plain static files at the repository root, no workflow or build configuration is
+required. Uploading an empty `.nojekyll` file to the root is recommended but not required — no path in
+this project starts with an underscore.
 
 ## How the numbers are handled
 
