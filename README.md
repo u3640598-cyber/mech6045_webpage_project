@@ -18,7 +18,6 @@ logic supply) from two different directions, which is why they are compared side
 
 **GitHub Pages URL:** `https://github.com/u3640598-cyber/mech6045_webpage_project`
 
-> Replace `<your-username>` after you push. See *Deploying* below.
 
 ## What is inside
 
