@@ -16,7 +16,7 @@ logic supply) from two different directions, which is why they are compared side
 
 ## Live site
 
-**GitHub Pages URL:** `https://<your-username>.github.io/fefet-0.6v/`
+**GitHub Pages URL:** `[https://u3640598-cyber.github.io/fefet-0.6v/](https://github.com/u3640598-cyber/mech6045_webpage_project)`
 
 > Replace `<your-username>` after you push. See *Deploying* below.
 
