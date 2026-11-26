@@ -64,19 +64,9 @@ cd mech6045_webpage_project
 python -m http.server 8000
 ```
 
-## Enable GitHub Pages
+## Deployment
 
-The repository is already published; only the Pages switch is missing.
-
-1. Open **Settings → Pages** in the repository.
-2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-3. Set **Branch** to `main` and the folder to `/ (root)`, then **Save**.
-4. Wait about a minute; the site appears at
-   https://u3640598-cyber.github.io/mech6045_webpage_project/
-
-Because the site is plain static files at the repository root, no workflow or build configuration is
-required. Uploading an empty `.nojekyll` file to the root is recommended but not required — no path in
-this project starts with an underscore.
+Served from GitHub Pages, source on main at the repository root.
 
 ## How the numbers are handled
 
