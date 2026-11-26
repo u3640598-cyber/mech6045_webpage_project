@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive summary · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a class="active" href="summary.html">Summary</a>
+  <a href="history.html" data-p="history">History</a>
+  <a href="background.html" data-p="background">Background</a>
+  <a href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a href="route-b.html" data-p="route-b">Route B</a>
+  <a href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Start here — the whole argument in one page</div>
+
+<section id="summary"><div class="wrap">
+  <h2><span class="n">§</span>Executive summary</h2>
+  <p class="lede">
+    One number runs through this whole site: <b>0.7 V</b> — the supply voltage of advanced logic.
+    Everything else is about whether a non-volatile memory can operate at that voltage, and what has to be
+    redesigned to get there.
+  </p>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="card">
+      <h3 style="margin-top:0">What this site covers</h3>
+      <p style="font-size:14.5px">
+        Two 2026 papers from Peking University that pushed ferroelectric field-effect transistors (FeFETs)
+        below 1 V, and the hundred years of materials history behind them.
+        <b>Route A</b> shrinks the gate electrode to 1 nm so that the electric field concentrates at a
+        nanotube tip, reaching <b>0.6 V</b> in a single device.
+        <b>Route B</b> oxidises a two-dimensional semiconductor into a wafer-scale ferroelectric oxide,
+        reaching <b>0.8 V</b> with <b>1.5×10¹²</b> cycles of endurance across a 4-inch wafer.
+      </p>
+      <p style="font-size:14.5px">
+        Around those two results the site builds the motivation (the memory wall and the charge pump),
+        the device physics (the MFMIS stack and the memory window), an interactive model for each route,
+        and a side-by-side comparison.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">The question both papers answer</h3>
+      <p style="font-size:14.5px">
+        Logic has reached 0.7 V and 1 ps. Commercial Flash still needs more than 5 V and milliseconds,
+        so a <b>charge pump</b> has to sit between them — area, conversion loss and latency, all to move data.
+      </p>
+      <p style="font-size:14.5px">
+        A FeFET stores the bit as the direction of ferroelectric polarization, so in principle it can sit
+        next to logic. In practice conventional FeFETs need more than 1.5 V, because the field inside the
+        ferroelectric never reaches its <b>coercive field</b>. Both routes exist to break that limit —
+        one geometrically, one materially.
+      </p>
+    </div>
+  </div>
+
+  <h3>How the two routes are compared</h3>
+  <p>
+    The comparison is deliberately narrow: the same seven quantities, read from the two papers rather than
+    from secondary reports, and marked as <b>paper data</b> wherever a number is quoted.
+    Where a number cannot be compared directly, the site says so instead of forcing a ranking.
+  </p>
+  <table>
+    <tr><th style="width:26%">Criterion</th><th style="width:22%">Route A</th><th style="width:22%">Route B</th><th>Why it matters</th></tr>
+    <tr><td>Operating voltage</td><td>0.6 V</td><td>0.8 V</td><td>must fall below the 0.7 V logic supply</td></tr>
+    <tr><td>Write speed</td><td>1.6 ns</td><td>20 ns</td><td>Flash is ~10⁶ slower</td></tr>
+    <tr><td>Energy per operation</td><td>0.45 fJ/μm</td><td>2.8 fJ bit⁻¹μm⁻²</td><td>normalised differently — compared with a caveat</td></tr>
+    <tr><td>Endurance</td><td>10⁴ cycles</td><td>&gt;1.5×10¹² cycles</td><td>production memories need ≥10¹²</td></tr>
+    <tr><td>Uniformity</td><td>device-level</td><td>&lt;5% on 4-inch</td><td>arrays need identical devices</td></tr>
+    <tr><td>Process compatibility</td><td>stacking / transfer</td><td>BEOL &lt;400 °C</td><td>must survive a CMOS back-end</td></tr>
+    <tr><td>Maturity</td><td>single device</td><td>10 000+ device arrays</td><td>tells you how close to a product</td></tr>
+  </table>
+  <p class="muted" style="font-size:13.5px">
+    Method note: voltage, speed, endurance and uniformity are taken as reported. Energy is normalised
+    differently in the two papers (per micrometre of gate width vs per bit per square micrometre), so the site
+    treats it as an order-of-magnitude comparison and flags the mismatch rather than picking a winner.
+  </p>
+
+  <h3>What we conclude</h3>
+  <div class="grid3">
+    <div class="stat"><div class="k">Route A wins</div><div class="v" style="font-size:17px">voltage · speed</div><div class="k">0.6 V, 1.6 ns</div></div>
+    <div class="stat"><div class="k">Route B wins</div><div class="v" style="font-size:17px">reliability · scale</div><div class="k">10¹² cycles, &lt;5% variation</div></div>
+    <div class="stat"><div class="k">Neither wins</div><div class="v" style="font-size:17px">alone</div><div class="k">they solve different halves of one problem</div></div>
+  </div>
+  <p style="margin-top:14px">
+    Route A answers <b>“how low can the voltage go?”</b>; Route B answers <b>“how large can the material get?”</b>.
+    A production device needs both: the nanogate for voltage, the wafer-scale oxide for reliability.
+    Neither paper is a product — each pushes a physical limit one step, and should be judged by whether it
+    opens a viable path.
+  </p>
+
+  <h3>Where this is heading</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Three plausible next steps</h3>
+      <ul style="padding-left:20px;margin:6px 0;font-size:14.5px">
+        <li><b>Convergence.</b> A solid-state nanogate built on a wafer-scale oxide would combine both papers' advantages — the papers themselves point at this.</li>
+        <li><b>3D integration.</b> Both routes are BEOL-friendly (&lt;400 °C), which is what monolithic 3D memory-over-logic requires; expect vertical stacking rather than lateral scaling to carry the next gains.</li>
+        <li><b>Memory-centric computing.</b> Once a cell switches at logic voltage, the interesting question stops being “read and write” and becomes “what computation can happen inside the array”.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Three open risks</h3>
+      <ul style="padding-left:20px;margin:6px 0;font-size:14.5px">
+        <li><b>Deterministic placement.</b> A 1 nm CNT gate has to land in the right place, every time — the hardest unsolved problem for Route A.</li>
+        <li><b>The last 0.1 V.</b> Route B stops at 0.8 V; whether the charge pump can be deleted entirely depends on circuit design, not just the device.</li>
+        <li><b>Retention at scale.</b> 10-year retention is extrapolated from accelerated tests; arrays of 10⁹ cells are a different problem from arrays of 10⁴.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How to read the rest of the site</h3>
+  <p style="font-size:14.5px">
+    <b>History</b> explains why the field keeps returning to the same bottleneck ·
+    <b>Background</b> puts numbers on the memory wall and the charge pump ·
+    <b>Device</b> lets you take the stack apart layer by layer ·
+    <b>Route A</b> and <b>Route B</b> each have one interactive model (gate length, and process uniformity) ·
+    <b>Comparison</b> puts them side by side and lists what neither has solved ·
+    <b>References</b> gives both papers and the course mapping.
+  </p>
+</div></section>
+
+</div>
+<div class="wrap"><div class="pager"><span class="ph"></span><a class="active" href="summary.html">Summary</a>
+  <a href="history.html" style="text-align:right;margin-left:auto"><small>Next</small><b>A short history of ferroelectrics</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

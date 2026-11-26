@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motivation: why the storage voltage has to come down · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a href="summary.html">Summary</a>
+  <a href="history.html" data-p="history">History</a>
+  <a class="active" href="background.html" data-p="background">Background</a>
+  <a href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a href="route-b.html" data-p="route-b">Route B</a>
+  <a href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Section 1</div>
+<section id="bg"><div class="wrap">
+  <h2><span class="n">1</span>Motivation: why the storage voltage has to come down</h2>
+  <p class="lede">
+    The problem is not simply "memory is slow". It is a chain:
+    <b>the architecture separates memory from logic → data must be moved → moving costs more than computing
+    → and the voltage mismatch forces an extra circuit (the charge pump)</b>.
+  </p>
+
+  <div class="grid3">
+    <div class="stat"><div class="k">Advanced Si logic · supply</div><div class="v">0.7<span class="u">V</span></div><div class="k">sub-3 nm node, 15 nm gate length</div></div>
+    <div class="stat"><div class="k">Advanced Si logic · delay</div><div class="v">1<span class="u">ps</span></div><div class="k">one logic gate switching time</div></div>
+    <div class="stat"><div class="k">Commercial Flash · write</div><div class="v red">&gt;5<span class="u">V</span></div><div class="k">millisecond write time</div></div>
+  </div>
+
+  <h3>1.1 The memory wall: fast compute, slow transfer</h3>
+  <p>
+    In the von Neumann architecture the processing unit and the memory are physically separated.
+    A logic operation takes 1 ps; reading a memory cell takes tens of nanoseconds.
+    The processor therefore spends most of its time <b>waiting for data</b> — the "memory wall".
+  </p>
+
+  <div class="panel">
+    <canvas id="cvWall" height="240"></canvas>
+    <div class="ctrl">
+      <label>Transfers per second</label>
+      <input type="range" id="rate" min="1" max="100" value="35">
+      <span class="val" id="rateVal"></span>
+    </div>
+    <div class="cap">
+      Schematic model: transfer latency 50 ns (typical DRAM value, not from the papers),
+      compute latency 1 ps (paper value). Duty cycle = t<sub>transfer</sub> / (t<sub>transfer</sub> + 1/f).
+    </div>
+  </div>
+
+  <h3>1.2 The voltage mismatch — and the charge pump</h3>
+  <p>
+    Logic runs at 0.7 V; Flash needs 5 V. Something must sit in between: a
+    <b>charge pump</b> that stacks capacitors and switches to lift the voltage one stage at a time.
+    It moves no data. It only adds cost:
+  </p>
+  <div class="grid3">
+    <div class="stat"><div class="k">Area</div><div class="v">↑</div><div class="k">a bank of capacitors and switches</div></div>
+    <div class="stat"><div class="k">Efficiency</div><div class="v">↓</div><div class="k">losses at every stage</div></div>
+    <div class="stat"><div class="k">Latency</div><div class="v">↑</div><div class="k">time needed to ramp up</div></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="flow" id="pumpFlow"></div>
+    <div class="ctrl">
+      <label>Voltage the memory needs</label>
+      <input type="range" id="vtarget" min="7" max="50" value="50">
+      <span class="val" id="vVal">5.0 V</span>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="stat"><div class="k">Stages required (0.7 V per stage)</div><div class="v" id="nStage">7</div></div>
+      <div class="stat"><div class="k">Conversion efficiency (85% per stage)</div><div class="v" id="eff">32<span class="u">%</span></div></div>
+    </div>
+    <div class="cap" id="pumpCap"></div>
+  </div>
+
+  <div class="kbox">
+    <div class="t">So the question changes shape</div>
+    It is no longer "how do we make memory faster?" but:
+    <b>how do we make the memory cell itself operate near 0.7 V, so that the charge pump disappears entirely?</b>
+    Both papers start from exactly this question.
+  </div>
+</div></section>
+</div>
+<div class="wrap"><div class="pager"><a href="history.html"><small>Previous</small><b>History</b></a><a href="device.html" style="text-align:right;margin-left:auto"><small>Next</small><b>Device</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

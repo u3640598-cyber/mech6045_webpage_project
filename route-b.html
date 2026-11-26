@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route B · Change the material: ferroelectric oxide on a wafer · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a href="summary.html">Summary</a>
+  <a href="history.html" data-p="history">History</a>
+  <a href="background.html" data-p="background">Background</a>
+  <a href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a class="active" href="route-b.html" data-p="route-b">Route B</a>
+  <a href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Section 4</div>
+<section id="routeB"><div class="wrap">
+  <h2 class="alt"><span class="n">B</span>Route B · Change the material: ferroelectric oxide on a wafer</h2>
+  <p class="lede">
+    Wu <i>et al.</i>, H. Liu* and H. Peng*, Peking University College of Chemistry and Molecular Engineering,
+    <i>Science</i> <b>391</b>, eadz1655 (2026).
+    The idea: <b>stop thinning conventional films; use a material that is naturally suited to being thin</b>.
+  </p>
+
+  <h3>B.1 The material bottleneck: thinner means less ferroelectric</h3>
+  <p>
+    Below about 5 nm, conventional ferroelectric oxides suffer from degraded ferroelectricity,
+    <b>interfacial depolarization</b>, grain non-uniformity and phase coexistence. The consequence is not
+    "the voltage will not come down" but something worse: <b>devices are not consistent, and reliability is
+    insufficient</b> — which blocks manufacturing.
+  </p>
+
+  <h3>B.2 The solution: oxidize, do not deposit</h3>
+  <div class="flow">
+    <span class="s">Bi₂O₂Se (2D semiconductor, wafer-scale)</span><span class="a">→</span>
+    <span class="s">controlled oxidation &lt; 400 °C</span><span class="a">→</span>
+    <span class="s">α-Bi₂SeO₅ (ferroelectric, still polar at monolayer)</span>
+  </div>
+  <p>
+    The key point is not "a new material" but <b>the way the interface is made</b>: oxidizing an existing
+    crystal produces an <b>atomically coherent</b> interface, whereas transfer or ALD growth leaves defects
+    and traps. Below 400 °C, the process fits the <b>back-end-of-line (BEOL)</b> of a CMOS flow.
+  </p>
+
+  <h3>B.3 The stack, layer by layer</h3>
+<p>Click any layer in the cross-section (or in the list) to isolate it. The ferroelectric here is only a
+   few atomic layers thick — the whole point of the material choice.</p>
+
+<div class="xs">
+  <div id="xsB">
+    <svg viewBox="30 170 540 200" font-family="Segoe UI, Arial, sans-serif">
+      <!-- wafer glyph -->
+      <g opacity="0.95">
+        <circle cx="86" cy="120" r="46" fill="#eaf3fb" stroke="#7aa6c4" stroke-width="2"/>
+        <circle cx="86" cy="120" r="38" fill="none" stroke="#b9d3e6" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <g fill="#2f97d4" opacity="0.5">
+          <circle cx="70" cy="104" r="3.2"/><circle cx="96" cy="112" r="3.2"/><circle cx="78" cy="132" r="3.2"/>
+          <circle cx="102" cy="136" r="3.2"/><circle cx="86" cy="120" r="3.2"/>
+        </g>
+        <text x="86" y="188" text-anchor="middle" font-size="11.5" fill="#334155">4-inch wafer</text>
+        <path d="M140 120 L186 120" stroke="#9db0c2" stroke-width="2"/>
+        <path d="M178 114 L190 120 L178 126 Z" fill="#9db0c2"/>
+      </g>
+
+      <!-- gate metal -->
+      <g data-layer="gate">
+        <rect class="shape" x="200" y="222" width="300" height="18" fill="#94a3b8"/>
+        <text class="badge" x="186" y="235">1</text>
+        <text x="350" y="235" text-anchor="middle" font-size="12" fill="#0f172a">gate metal</text>
+      </g>
+      <!-- HfO2 -->
+      <g data-layer="hf">
+        <rect class="shape" x="200" y="240" width="300" height="14" fill="#e2e8f0"/>
+        <text class="badge" x="186" y="251">2</text>
+      </g>
+      <!-- Bi2SeO5 -->
+      <g data-layer="bis">
+        <rect class="shape" x="200" y="254" width="300" height="22" fill="#fecaca"/>
+        <text class="badge" x="186" y="269">3</text>
+        <text x="350" y="269" text-anchor="middle" font-size="12" fill="#991b1b">α-Bi₂SeO₅ ferroelectric</text>
+      </g>
+      <!-- Bi2O2Se -->
+      <g data-layer="bio">
+        <rect class="shape" x="200" y="276" width="300" height="18" fill="#dbeafe"/>
+        <text class="badge" x="186" y="289">4</text>
+        <text x="350" y="289" text-anchor="middle" font-size="12" fill="#1e40af">Bi₂O₂Se channel</text>
+      </g>
+      <!-- sapphire -->
+      <g data-layer="sap">
+        <rect class="shape" x="200" y="294" width="300" height="26" fill="#cbd5e1"/>
+        <text class="badge" x="186" y="311">5</text>
+        <text x="350" y="311" text-anchor="middle" font-size="12" fill="#1e293b">sapphire substrate</text>
+      </g>
+
+      <!-- zoom bracket -->
+      <path d="M200 216 L500 216" stroke="#9db0c2" stroke-width="1" stroke-dasharray="5 4"/>
+      <text class="note" x="350" y="210" text-anchor="middle" font-size="11">the whole stack is ≤ 30 nm thick</text>
+      <text class="note" x="200" y="352" font-size="11">vertical scale exaggerated · not to scale</text>
+    </svg>
+  </div>
+  <div>
+    <div class="detail" id="xsBDetail"></div>
+    <div class="legend" id="xsBLegend"></div>
+  </div>
+</div>
+
+<h3>B.4 Why "wafer-scale" is the key metric</h3>
+  <div class="panel">
+    <canvas id="cvUni" height="260"></canvas>
+    <div class="ctrl">
+      <label>Process route</label>
+      <input type="range" id="uni" min="0" max="1" value="1" step="1">
+      <span class="val" id="uniVal">vdW oxide</span>
+    </div>
+    <div class="cap">
+      Schematic: threshold-voltage distribution across devices on one wafer. The van der Waals oxide gives
+      &lt;5% device-to-device variation (paper value); conventional ultrathin ferroelectrics spread wider
+      (schematic). A narrow distribution is what makes arrays and circuits possible.
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:16px">
+    <div class="stat"><div class="k">Operating voltage</div><div class="v">0.8<span class="u">V</span></div></div>
+    <div class="stat"><div class="k">Endurance</div><div class="v">1.5×10¹²<span class="u">cycles</span></div></div>
+    <div class="stat"><div class="k">Device-to-device variation</div><div class="v">&lt;5<span class="u">%</span></div></div>
+  </div>
+
+  <h3>B.5 Results</h3>
+  <table>
+    <tr><th style="width:34%">Metric</th><th style="width:24%">Value</th><th>Meaning</th></tr>
+    <tr><td>Wafer size / uniformity</td><td><b>4 inch</b> / &lt;5 %</td><td>first wafer-scale two-dimensional ferroelectric</td></tr>
+    <tr><td>Operating voltage</td><td class="win">0.8 V</td><td>inside the logic voltage window</td></tr>
+    <tr><td>Endurance</td><td class="win">1.5×10¹² cycles</td><td>far beyond the usual 10⁴–10⁶; close to manufacturing requirements</td></tr>
+    <tr><td>Write / retention</td><td>20 ns / 10 years</td><td>slower than Route A, but far more reliable</td></tr>
+    <tr><td>Energy</td><td>2.8 fJ bit⁻¹μm⁻²</td><td>lower than HfO₂-based systems</td></tr>
+    <tr><td>Integration</td><td>BEOL &lt;400 °C</td><td>compatible with CMOS back-end processing</td></tr>
+  </table>
+<h3>B.6 Conclusion</h3>
+<div class="kbox">
+  <div class="t">What Route B establishes</div>
+  Oxidising a two-dimensional semiconductor below 400 °C turns it into a ferroelectric oxide with an
+  <b>atomically coherent interface and no interfacial layer</b>. That single trick makes the material usable:
+  ferroelectricity survives down to a monolayer, 10 000+ devices across a 4-inch wafer switch within
+  <b>&lt;5%</b> of each other, and the same devices survive <b>1.5×10¹²</b> cycles while keeping a 10-year
+  state. At 0.8 V the memory finally sits inside the logic voltage window.
+</div>
+<div class="grid3">
+  <div class="stat"><div class="k">Operating voltage</div><div class="v">0.8<span class="u">V</span></div><div class="k">logic-compatible</div></div>
+  <div class="stat"><div class="k">Endurance</div><div class="v">1.5×10¹²<span class="u">cycles</span></div><div class="k">product-grade</div></div>
+  <div class="stat"><div class="k">Uniformity</div><div class="v">&lt;5<span class="u">%</span></div><div class="k">across a 4-inch wafer</div></div>
+</div>
+<p style="margin-top:14px">
+  <b>What it does not settle.</b> 0.8 V is still above the 0.7 V supply, so whether the charge pump disappears
+  entirely depends on circuit design; 20 ns write is an order of magnitude slower than Route A; and the
+  demonstration is on sapphire and 2D materials, not on a silicon production line. Route B answers how large
+  the material can get — not how low the voltage can go.
+</p>
+</div></section>
+</div>
+<div class="wrap"><div class="pager"><a href="route-a.html"><small>Previous</small><b>Route A</b></a><a href="comparison.html" style="text-align:right;margin-left:auto"><small>Next</small><b>Comparison</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+
+<script>
+initXSection({
+  root:'xsB', detail:'xsBDetail', legend:'xsBLegend',
+  overview:'<div class="tagline">the complete device</div><h4>Wafer-scale FeFET cross-section</h4>'+
+    '<div class="sub2">a ferroelectric oxide grown by oxidation</div>'+
+    '<div class="kv"><span>0.8 nm EOT</span><span>2 nm HfO₂</span><span>Bi₂SeO₅</span><span>4-inch</span></div>'+
+    '<p>Click any numbered layer in the diagram, or a chip below, to isolate it.</p>',
+  items:[
+    {id:'gate', name:'Gate metal', th:'—', color:'#94a3b8', mat:'metal',
+     sub:'top electrode',
+     role:'Applies the field and defines the channel potential.',
+     why:'With a 0.8 nm equivalent oxide thickness the gate has strong control over the 2D channel — that is what allows 0.8 V operation.'},
+    {id:'hf', name:'HfO₂ capping', th:'2 nm', color:'#e2e8f0', mat:'HfO₂ (ALD)',
+     sub:'deposited at low temperature',
+     role:'Thin protective layer on top of the ferroelectric.',
+     why:'Added to suppress leakage current and fatigue during high-field cycling. It is thin enough not to steal voltage from the ferroelectric.'},
+    {id:'bis', name:'Ferroelectric oxide', th:'~2.2 nm', color:'#fecaca', mat:'α-Bi₂SeO₅',
+     sub:'bilayer, van der Waals, high-κ',
+     role:'The storage layer — and the innovation.',
+     why:'Formed by oxidising the Bi₂O₂Se underneath, so the interface is atomically coherent with no interfacial layer. Ferroelectric down to a monolayer, with a coercive field of ~2.5 MV/cm and P_r ≈ 22 μC/cm².'},
+    {id:'bio', name:'Channel', th:'~6 nm', color:'#dbeafe', mat:'Bi₂O₂Se',
+     sub:'2D semiconductor',
+     role:'Carries the current that reads the state.',
+     why:'It is also the precursor: oxidising its top layers creates the ferroelectric, which is why the two are lattice-matched and trap-free.'},
+    {id:'sap', name:'Substrate', th:'—', color:'#cbd5e1', mat:'sapphire (R-plane)',
+     sub:'growth substrate',
+     role:'Epitaxial template for the CVD-grown semiconductor.',
+     why:'Chosen for lattice match during growth; the finished film can be transferred, which is how it reaches other substrates.'}
+  ]
+});
+</script>
+</body>
+</html>

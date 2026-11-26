@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The device: how a FeFET “remembers” · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a href="summary.html">Summary</a>
+  <a href="history.html" data-p="history">History</a>
+  <a href="background.html" data-p="background">Background</a>
+  <a class="active" href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a href="route-b.html" data-p="route-b">Route B</a>
+  <a href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Section 2</div>
+<section id="device"><div class="wrap">
+  <h2><span class="n">2</span>The device: how a FeFET "remembers"</h2>
+  <p class="lede">
+    In a MOSFET the layer under the gate is an insulator. Replace it with a <b>ferroelectric</b>
+    and the gate voltage can be "frozen" into the material — the state survives power-off.
+  </p>
+
+  <h3>2.1 What "MFMIS" means: five layers, five jobs</h3>
+  <p>
+    The device in Route A is a <b>metal–ferroelectric–metal–insulator–semiconductor</b> stack
+    (MFMIS). Each layer exists for exactly one reason, and none can be removed without breaking the device:
+  </p>
+  <div class="jobs">
+    <div class="stat" style="background:#fef6f2;border-color:#f3c4b2">
+      <div class="k">① Metal</div><div class="v" style="font-size:17px;color:#c2410c">field source</div>
+      <div class="k">the 1 nm CNT tip concentrates E</div>
+    </div>
+    <div class="stat" style="background:#fdf2f2;border-color:#f0c0c0">
+      <div class="k">② Ferroelectric</div><div class="v" style="font-size:17px;color:#b91c1c">stores the bit</div>
+      <div class="k">polarization = the stored bit</div>
+    </div>
+    <div class="stat" style="background:#f0f8f1;border-color:#bcdcc0">
+      <div class="k">③ Metal</div><div class="v" style="font-size:17px;color:#166534">stabilizes</div>
+      <div class="k">floating gate kills the depolarization field</div>
+    </div>
+    <div class="stat" style="background:#eff6fb;border-color:#bcd7ea">
+      <div class="k">④ Insulator</div><div class="v" style="font-size:17px;color:#1d6fa5">blocks leakage</div>
+      <div class="k">h-BN keeps charge out of the channel</div>
+    </div>
+    <div class="stat" style="background:#fef7ee;border-color:#f2d3a8">
+      <div class="k">⑤ Semiconductor</div><div class="v" style="font-size:17px;color:#b45309">reads it out</div>
+      <div class="k">MoS₂ current follows V<sub>th</sub></div>
+    </div>
+  </div>
+  <p>
+    <b>Why a metal layer in the middle?</b> If the ferroelectric sits directly on a semiconductor, the
+    polarization charge is only partly compensated and a <b>depolarization field</b> builds up inside the film,
+    which weakens — or even erases — the stored state. Inserting a metal plane (the graphene floating gate)
+    terminates that charge and keeps the polarization stable.
+  </p>
+  <p>
+    <b>Why so thin?</b> The whole stack is only about <b>23 nm</b> — roughly 1/3000 of a human hair. It has to be:
+    the nanogate only produces a field strong enough to switch the ferroelectric within a few nanometres of the tip.
+    Move the tip away, and the field spreads out and the device stops switching at 0.6 V.
+  </p>
+
+  <h3>2.2 Explore the stack: click any layer</h3>
+  <p class="muted" style="font-size:14.5px;margin-top:-2px">
+    The full chip is shown first. Click a layer to pull it out of the stack and read what it does;
+    click again (or press <i>Show whole stack</i>) to put it back.
+  </p>
+
+  <div class="ex">
+    <div class="rig">
+      <div class="stack" id="stack"></div>
+      <div class="gapnote" id="gapnote"><div class="pill"></div></div>
+      <button class="reset" id="resetStack" type="button">Show whole stack</button>
+      <span class="hint">Drag-free view · layers are separated for clarity, spacing not to scale</span>
+    </div>
+    <div>
+      <div class="detail" id="detail"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <div class="note blue" style="margin-top:18px">
+    <b>Reading the stack from top to bottom:</b> the nanotube applies the field → the ferroelectric stores it →
+    the floating gate stabilizes it → the insulator isolates it → the MoS₂ channel reports it.
+    The gate length is 1 nm; the ferroelectric is 14 nm thick — so the field is doing its work inside a
+    volume smaller than a ribosome.
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">2.3 One layer of difference</h3>
+      <svg viewBox="0 0 420 250" width="100%" height="230" font-family="inherit">
+        <text x="12" y="20" font-size="12.5" fill="#64748b">MOSFET</text>
+        <rect x="40" y="34" width="140" height="18" fill="#cbd5e1" stroke="#64748b"/>
+        <text x="110" y="48" font-size="11" text-anchor="middle" fill="#1e293b">gate</text>
+        <rect x="40" y="52" width="140" height="16" fill="#e2e8f0" stroke="#94a3b8"/>
+        <text x="110" y="64" font-size="10.5" text-anchor="middle" fill="#475569">SiO₂ insulator</text>
+        <rect x="40" y="68" width="140" height="30" fill="#dbeafe" stroke="#60a5fa"/>
+        <text x="110" y="88" font-size="10.5" text-anchor="middle" fill="#1e40af">Si channel</text>
+
+        <text x="228" y="20" font-size="12.5" fill="#c2410c">FeFET</text>
+        <rect x="256" y="34" width="140" height="18" fill="#cbd5e1" stroke="#64748b"/>
+        <text x="326" y="48" font-size="11" text-anchor="middle" fill="#1e293b">gate</text>
+        <rect x="256" y="52" width="140" height="18" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+        <text x="326" y="65" font-size="10.5" text-anchor="middle" fill="#991b1b" font-weight="700">ferroelectric layer</text>
+        <rect x="256" y="70" width="140" height="28" fill="#dbeafe" stroke="#60a5fa"/>
+        <text x="326" y="89" font-size="10.5" text-anchor="middle" fill="#1e40af">channel</text>
+
+        <text x="12" y="130" font-size="12" fill="#64748b">polarization direction → threshold voltage V_th</text>
+        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker></defs>
+        <rect x="60" y="176" width="130" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+        <text x="125" y="197" font-size="11" text-anchor="middle" fill="#1e40af">P down → low V_th</text>
+        <rect x="230" y="176" width="130" height="34" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+        <text x="295" y="197" font-size="11" text-anchor="middle" fill="#991b1b">P up → high V_th</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">2.4 The memory window</h3>
+      <p style="font-size:14.5px;margin-top:4px">
+        Ferroelectric polarization has <b>two stable states</b>. Each switching event shifts the channel
+        threshold voltage; the horizontal separation between the two sweep branches is the
+        <b>memory window</b> — the distance that separates a stored "0" from a "1".
+      </p>
+      <p style="font-size:14.5px">
+        Lowering the operating voltage therefore means: <b>make the switching happen at a lower voltage
+        while keeping this window wide enough</b>.
+      </p>
+      <div class="ctrl" style="margin-top:2px">
+        <label>Memory window</label>
+        <input type="range" id="mw" min="0" max="90" value="75">
+        <span class="val" id="mwVal">0.75 V</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <canvas id="cvHyst" height="300"></canvas>
+    <div class="cap">
+      Schematic I<sub>d</sub>–V<sub>g</sub> loop (log current). Arrows indicate sweep direction; the forward and
+      reverse sweeps do not coincide, and their horizontal separation is the memory window.
+      The curve is a phenomenological model, not measured data.
+    </div>
+  </div>
+
+  <div class="note blue">
+    <b>Metrics used by both papers:</b> operating voltage V<sub>op</sub>, memory window MW, on/off ratio,
+    write speed, endurance (cycles), retention, and energy per operation.
+  </div>
+</div></section>
+</div>
+<div class="wrap"><div class="pager"><a href="background.html"><small>Previous</small><b>Background</b></a><a href="route-a.html" style="text-align:right;margin-left:auto"><small>Next</small><b>Route A</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

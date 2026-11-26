@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison, limits and next steps · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a href="summary.html">Summary</a>
+  <a href="history.html" data-p="history">History</a>
+  <a href="background.html" data-p="background">Background</a>
+  <a href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a href="route-b.html" data-p="route-b">Route B</a>
+  <a class="active" href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Section 5</div>
+<section id="compare"><div class="wrap">
+  <h2><span class="n">5</span>Comparison: what each route wins</h2>
+  <p class="lede">
+    Same year, same university, but they attack <b>different sides of the same bottleneck</b>.
+  </p>
+
+  <table>
+    <tr><th style="width:20%">Dimension</th><th style="width:29%">Route A · nanogate (Sci. Adv.)</th><th style="width:29%">Route B · wafer-scale material (Science)</th><th>Better</th></tr>
+    <tr><td>What changes</td><td>device <b>structure</b> (1 nm gate)</td><td><b>material</b> (α-Bi₂SeO₅)</td><td class="muted">different route</td></tr>
+    <tr><td>Operating voltage</td><td><b>0.6 V</b></td><td>0.8 V</td><td class="win">A</td></tr>
+    <tr><td>Write speed</td><td><b>1.6 ns</b></td><td>20 ns</td><td class="win">A</td></tr>
+    <tr><td>Energy</td><td><b>0.45 fJ/μm</b></td><td>2.8 fJ bit⁻¹μm⁻²</td><td class="win">A (different normalisation — compare with care)</td></tr>
+    <tr><td>Endurance</td><td>10⁴ cycles</td><td><b>1.5×10¹² cycles</b></td><td class="win">B</td></tr>
+    <tr><td>Wafer-scale uniformity</td><td>device-level demonstration</td><td><b>4 inch, &lt;5%</b></td><td class="win">B</td></tr>
+    <tr><td>Process compatibility</td><td>stacking / transfer, not yet proven in a line</td><td><b>BEOL &lt;400 °C</b></td><td class="win">B</td></tr>
+    <tr><td>Core claim</td><td>voltage can go below the coercive voltage</td><td>the material can be made wafer-scale</td><td class="muted">complementary</td></tr>
+  </table>
+
+  <div class="kbox">
+    <div class="t">One-sentence conclusion</div>
+    Route A answers "<b>how low can it go</b>"; Route B answers "<b>how large can it get</b>".
+    To actually remove the charge pump and enter a production line, the two must converge:
+    use the <b>nanogate</b> to reach 0.6 V, and the <b>wafer-scale oxide</b> to make it reliable.
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <canvas id="cvBar" height="330"></canvas>
+    <div class="cap">
+      Relative position of four key metrics (log scale, schematic). The energy definitions differ between the
+      two papers, so the bars indicate orders of magnitude only.
+    </div>
+  </div>
+</div></section><section id="limit"><div class="wrap">
+  <h2><span class="n">6</span>Limits and next steps</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Open questions for Route A</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li><b>Placement and uniformity of the CNT gate</b>: where the tube sits and how uniform its diameter is
+            will decide whether an array is possible.</li>
+        <li>Only <b>single-device</b> data; no array or circuit-level demonstration yet.</li>
+        <li>Endurance is 10⁴ cycles — eight orders of magnitude short of the 10¹² required in production.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Open questions for Route B</h3>
+      <ul style="padding-left:20px;margin:6px 0">
+        <li>0.8 V is still slightly above the 0.7 V logic supply, so whether the charge pump can be
+            <b>fully removed</b> depends on the circuit design.</li>
+        <li>20 ns write is an order of magnitude slower than Route A.</li>
+        <li><b>Deep integration with silicon</b> (rather than only on 2D materials) still has to be shown.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <b>A sentence worth putting in the report:</b> neither paper is a product. Each pushes a physical limit
+    one step forward. They should be judged by whether they open a viable path, not by whether they can be
+    manufactured tomorrow.
+  </div>
+</div></section>
+</div>
+<div class="wrap"><div class="pager"><a href="route-b.html"><small>Previous</small><b>Route B</b></a><a href="references.html" style="text-align:right;margin-left:auto"><small>Next</small><b>References</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

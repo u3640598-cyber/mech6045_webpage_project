@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A short history of the ferroelectric effect · FeFET 0.6 V</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">FeFET · 0.6 V</a>
+  <a href="summary.html">Summary</a>
+  <a class="active" href="history.html" data-p="history">History</a>
+  <a href="background.html" data-p="background">Background</a>
+  <a href="device.html" data-p="device">Device</a>
+  <a href="route-a.html" data-p="route-a">Route A</a>
+  <a href="route-b.html" data-p="route-b">Route B</a>
+  <a href="comparison.html" data-p="comparison">Comparison</a>
+  <a href="references.html" data-p="reference">References</a>
+</div></nav>
+<div class="wrap" style="padding-top:34px"><div class="kicker">Before the device — how we got here</div>
+
+<section id="history"><div class="wrap">
+  <h2><span class="n">·</span>A short history of the ferroelectric effect</h2>
+  <p class="lede">
+    Every device in this project is the latest turn of a hundred-year loop:
+    <b>a new material shows switchable polarization → someone builds a memory around it → scaling exposes a limit →
+    a new material appears</b>. Read this page first; it explains why the 2026 papers attack voltage and
+    uniformity rather than, say, speed.
+  </p>
+
+  <div class="tl">
+    <div class="tli">
+      <div class="yr">1920 – 1921</div>
+      <h4>Rochelle salt: the effect is discovered</h4>
+      <p>Joseph Valasek observes a hysteresis loop in sodium potassium tartrate that looks exactly like the
+         magnetic one — except the driving field is electric. He calls it <i>ferroelectricity</i> by analogy
+         with ferromagnetism, even though no iron is involved.</p>
+      <div class="cite">J. Valasek, <i>Physical Review</i> (1921)</div>
+    </div>
+
+    <div class="tli">
+      <div class="yr">1940s</div>
+      <h4>BaTiO₃ and the perovskite family</h4>
+      <p>Barium titanate turns up during wartime capacitor research: enormous dielectric constant, and
+         switchable below about 120 °C. Perovskites become the first family with a usable polarization at
+         room temperature. The phenomenological theory (Landau–Ginzburg–Devonshire) is written down in the
+         same years and is still the language used to argue about energy barriers today.</p>
+    </div>
+
+    <div class="tli">
+      <div class="yr">1950s</div>
+      <h4>PZT: the material that made devices possible</h4>
+      <p>Lead zirconate titanate gives a strong, tunable piezoelectric and ferroelectric response; it becomes
+         the workhorse for actuators, sensors and the first ferroelectric memories.</p>
+    </div>
+
+    <div class="tli">
+      <div class="yr">1960s – 1990s</div>
+      <h4>Thin-film FeRAM: working, but not scalable</h4>
+      <p>PZT and SBT capacitors are integrated with CMOS, and ferroelectric random-access memory reaches the
+         market. The problem is thickness: below a few tens of nanometres the ferroelectricity collapses and
+         the interface dominates. Perovskites also need high-temperature processing and are hard to etch —
+         both toxic to a CMOS line.</p>
+    </div>
+
+    <div class="tli">
+      <div class="yr">2003</div>
+      <h4>BiFeO₃ revives the field</h4>
+      <p>Room-temperature multiferroic thin films (ferroelectric <i>and</i> magnetic) show that oxides can carry
+         large polarization at the nanoscale, and that strain and interfaces can be used as design knobs.</p>
+      <div class="cite">J. Wang <i>et al.</i>, <i>Science</i> <b>299</b>, 1719 (2003)</div>
+    </div>
+
+    <div class="tli hot">
+      <div class="yr">2011</div>
+      <h4>The turning point: ferroelectricity in HfO₂</h4>
+      <p>Doped hafnium oxide — an ordinary high-κ gate dielectric already used in CMOS — turns out to be
+         ferroelectric in a thin, dopant-stabilised orthorhombic phase. Everything changes: the material is
+         CMOS-compatible, can be deposited by ALD at low temperature, and stays ferroelectric down to a few
+         nanometres. Almost every industrial FeFET programme starts here.</p>
+      <div class="cite">T. S. Böscke <i>et al.</i>, <i>Appl. Phys. Lett.</i> <b>99</b>, 102903 (2011)</div>
+    </div>
+
+    <div class="tli">
+      <div class="yr">2013 – 2019</div>
+      <h4>FeFET goes industrial — and gains a second family</h4>
+      <p>HfO₂-based FeFETs are demonstrated with low-voltage operation, and are integrated on a 22 nm FDSOI
+         CMOS platform. Meanwhile AlScN — a wurtzite nitride — appears as a second CMOS-compatible
+         ferroelectric with a very large remanent polarization.</p>
+      <div class="cite">AlScN: S. Fichtner <i>et al.</i>, <i>J. Appl. Phys.</i> <b>125</b>, 114103 (2019)</div>
+    </div>
+
+    <div class="tli">
+      <div class="yr">2016 – 2018</div>
+      <h4>Two-dimensional van der Waals ferroelectrics</h4>
+      <p>CuInP₂S₆, α-In₂Se₃ and SnTe show switchable polarization in flakes only a few atomic layers thick —
+         no critical thickness at all, because there are no dangling bonds to pin the polarization. The catch:
+         nobody can make them over a whole wafer.</p>
+      <div class="cite">CuInP₂S₆: F. Liu <i>et al.</i>, <i>Nat. Commun.</i> <b>7</b>, 12357 (2016)</div>
+    </div>
+
+    <div class="tli">
+      <div class="yr">2020s</div>
+      <h4>From a single device to an array</h4>
+      <p>The question shifts from "does it switch?" to "do ten thousand of them switch the same way, for
+         10¹² cycles, below 1 V, and can they compute in place?" Uniformity, endurance and energy per bit
+         become the metrics that matter.</p>
+    </div>
+
+    <div class="tli hot">
+      <div class="yr">2026</div>
+      <h4>Two answers to the same bottleneck</h4>
+      <p><b>Route A</b> shrinks the gate to 1 nm so the field concentrates, reaching 0.6 V in a single device.
+         <b>Route B</b> oxidises a 2D semiconductor into a wafer-scale ferroelectric oxide, reaching 0.8 V with
+         10¹²-cycle endurance. One fixes the structure, the other fixes the material — and the rest of this
+         site is about why both were needed.</p>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <div class="t">The pattern worth remembering</div>
+    The hundred-year loop is not "better materials" — it is <b>a new material unlocking a length scale</b>.
+    Perovskites unlocked the micron, HfO₂ unlocked 5 nm, van der Waals oxides unlock the monolayer.
+    Every time, the device physics has to be re-derived at the new scale, which is why a 2026 paper can still
+    be about the coercive field.
+  </div>
+
+  <p class="muted" style="font-size:14px">
+    Dates and attributions above follow the standard accounts; exact volume numbers are given only where the
+    primary reference is unambiguous. A reading list with primary sources is on the References page.
+  </p>
+</div></section>
+
+</div>
+<div class="wrap"><div class="pager"><a href="summary.html"><small>Previous</small><b>Executive summary</b></a><a href="background.html" style="text-align:right;margin-left:auto"><small>Next</small><b>Background</b></a></div></div>
+<footer><div class="wrap">Ferroelectric transistors — from the memory wall to 0.6 V · single-file pages, work offline</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
